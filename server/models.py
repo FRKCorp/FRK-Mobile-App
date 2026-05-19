@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Double
+from sqlalchemy import Column, Integer, String, Double, Boolean
 from database import Base
 
 class User(Base):
@@ -37,3 +37,24 @@ class MediaFile(Base):
     url = Column(String)
     uploaded_at = Column(String)
 
+class Task(Base):
+    __tablename__ = "tasks"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    # Кому назначена задача и кто назначил
+    assigned_to = Column(String, index=True)       # username исполнителя
+    assigned_by = Column(String, index=True)       # username руководителя
+
+    # Содержимое задачи
+    title = Column(String, index=True)
+    description = Column(String)
+    priority = Column(String, default="medium")    # "low" | "medium" | "high"
+
+    # Сроки
+    deadline = Column(String, index=True)          # ISO-строка даты
+    created_at = Column(String, index=True)        # ISO-строка даты создания
+
+    # Статус выполнения
+    is_completed = Column(Boolean, default=False, index=True)
+    completed_at = Column(String, nullable=True)   # ISO-строка, когда выполнена
